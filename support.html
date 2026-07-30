@@ -5,37 +5,147 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Findi Shelf — Support</title>
   <style>
-    :root { color-scheme: light dark; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Georgia, serif;
-      max-width: 720px; margin: 0 auto; padding: 32px 20px 80px;
-      line-height: 1.6; color: #211C16; background: #EDE4D3; }
-    @media (prefers-color-scheme: dark) { body { color: #e9e2d4; background: #17130e; } a { color: #d98a7c; } }
-    a { color: #8A2E22; }
-    h1 { font-size: 1.9rem; margin-bottom: 0.2em; }
-    h2 { font-size: 1.15rem; margin-top: 2em; }
-    .updated { color: #8A7B66; font-size: 0.9rem; }
+    @font-face {
+      font-family: 'Newsreader';
+      src: url('fonts/Newsreader.ttf') format('truetype');
+      font-weight: 200 800;
+      font-display: swap;
+    }
+    :root {
+      color-scheme: light dark;
+      --paper: #EDE4D3; --card: #F6F1E7; --ink: #211C16; --ink-muted: #4A4237;
+      --ink-soft: #8A7B66; --accent: #8A2E22; --line: #D9CCB4; --board-lo: #C9B896;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #17130E; --card: #211B13; --ink: #E9E2D4; --ink-muted: #C3B9A5;
+        --ink-soft: #8A7B66; --accent: #D98A7C; --line: #3A3226; --board-lo: #2C251A;
+      }
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      background: var(--paper); color: var(--ink);
+      line-height: 1.65; -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    .wrap { max-width: 680px; margin: 0 auto; padding: 0 22px; }
+    .masthead { display: flex; align-items: center; gap: 12px; padding: 26px 0 18px; flex-wrap: wrap; }
+    .mark {
+      font-family: 'Newsreader', Georgia, serif; font-weight: 600; font-size: 21px;
+      color: var(--card); background: var(--accent); width: 34px; height: 34px;
+      border-radius: 9px; display: grid; place-items: center; text-decoration: none; flex: none;
+    }
+    @media (prefers-color-scheme: dark) { .mark { color: #17130E; } }
+    .brand { font-family: 'Newsreader', Georgia, serif; font-weight: 600; font-size: 19px; }
+    .brand small { display: block; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-weight: 400; font-size: 12px; color: var(--ink-soft); }
+    .masthead nav { margin-left: auto; font-size: 13px; color: var(--ink-soft); }
+    .masthead nav a { color: var(--ink-soft); text-decoration: none; }
+    .masthead nav a:hover, .masthead nav a[aria-current] { color: var(--accent); }
+    .masthead nav span { margin: 0 6px; }
+    .board {
+      height: 7px; border-radius: 2px;
+      background: linear-gradient(var(--line), var(--board-lo));
+      box-shadow: 0 3px 3px rgba(0,0,0,0.14);
+    }
+    main { padding: 40px 0 24px; }
+    .eyebrow {
+      font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 11px;
+      letter-spacing: 0.14em; color: var(--accent); text-transform: uppercase;
+    }
+    h1 {
+      font-family: 'Newsreader', Georgia, serif; font-weight: 600;
+      font-size: clamp(1.9rem, 5.5vw, 2.5rem); line-height: 1.15; margin: 8px 0 6px;
+    }
+    .lede { color: var(--ink-muted); margin-bottom: 30px; }
+    p, dd { color: var(--ink-muted); font-size: 0.98rem; }
+    strong { color: var(--ink); }
+
+    /* Each question sits on its own card, like a spine pulled off the shelf. */
+    .faq { display: grid; gap: 12px; }
+    .faq section {
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: 14px; padding: 16px 18px;
+    }
+    .faq h2 {
+      font-family: 'Newsreader', Georgia, serif; font-weight: 600;
+      font-size: 1.08rem; margin-bottom: 5px;
+    }
+    .contact { margin-top: 34px; }
+    .contact h2 { font-family: 'Newsreader', Georgia, serif; font-weight: 600; font-size: 1.3rem; margin-bottom: 6px; }
+    footer { padding: 26px 0 60px; }
+    footer .board { margin-bottom: 20px; }
+    footer p { font-size: 0.85rem; color: var(--ink-soft); }
+    footer .motto { font-family: 'Newsreader', Georgia, serif; font-style: italic; color: var(--ink-muted); font-size: 0.95rem; margin-bottom: 4px; }
   </style>
 </head>
 <body>
-  <h1>Findi Shelf Support</h1>
-  <p class="updated">Every shelf, one library. Describe it, we'll find it.</p>
+  <div class="wrap">
+    <header class="masthead">
+      <a class="mark" href="index.html" aria-label="Findi Shelf home">F</a>
+      <div class="brand">Findi Shelf<small>Every shelf, one library.</small></div>
+      <nav>
+        <a href="privacy-policy.html">Privacy</a><span>·</span>
+        <a href="terms.html">Terms</a><span>·</span>
+        <a href="support.html" aria-current="page">Support</a>
+      </nav>
+    </header>
+    <div class="board" role="presentation"></div>
 
-  <h2>Common questions</h2>
-  <p><strong>How does the AI Finder work?</strong> Describe a half-remembered
-  book (Recall) or a mood and time budget (Match). The Finder searches Findi
-  Shelf's own book index and explains why each result matches. Free users get
-  5 AI searches per month.</p>
-  <p><strong>How do I import my Goodreads or StoryGraph library?</strong>
-  Export a CSV from the other service, then open Findi Shelf → Settings →
-  Import. Your shelves appear immediately; nothing is uploaded.</p>
-  <p><strong>Why does a book say "Library · Now"?</strong> Availability badges
-  show the fastest way to get a book — your library card, a subscription you
-  have, or the best purchase link. Live library sync arrives in a future update.</p>
-  <p><strong>How do I manage or cancel Findi Shelf Plus?</strong> Subscriptions
-  are handled by Apple: Settings → your name → Subscriptions.</p>
+    <main>
+      <p class="eyebrow">Support</p>
+      <h1>Stuck? Ask a human.</h1>
+      <p class="lede">Describe it, we'll find it — applies to bugs too. The common
+      questions first, and a real inbox at the bottom.</p>
 
-  <h2>Contact</h2>
-  <p>Email <a href="mailto:Nolanlavergne5@gmail.com">Nolanlavergne5@gmail.com</a> — a
-  human reads everything.</p>
+      <div class="faq">
+        <section>
+          <h2>How does the AI Finder work?</h2>
+          <p>Describe a half-remembered book (Recall) or a mood and time budget
+          (Match). The Finder searches Findi Shelf's own book index and explains
+          why each result matches. Free users get 5 AI searches per month.</p>
+        </section>
+        <section>
+          <h2>How do I import my Goodreads or StoryGraph library?</h2>
+          <p>Export a CSV from the other service, then open Findi Shelf →
+          Settings → Import. Your shelves appear immediately; nothing is uploaded.
+          DNFs, ratings, and your custom shelves all survive the trip.</p>
+        </section>
+        <section>
+          <h2>Why does a book say "Library · Now"?</h2>
+          <p>Availability badges show the fastest way to get a book — your library
+          card, a subscription you have, or the best purchase link. When we can't
+          see a book's library status, we say so rather than guessing. Live
+          library sync arrives in a future update.</p>
+        </section>
+        <section>
+          <h2>How do I get my library back out?</h2>
+          <p>Settings → Export your library. You get a CSV in the same format we
+          import — the door swings both ways, always.</p>
+        </section>
+        <section>
+          <h2>How do I manage or cancel Findi Shelf Plus?</h2>
+          <p>Subscriptions are handled by Apple: Settings → your name →
+          Subscriptions. Cancelling takes effect at the end of the period, and the
+          free tier stays free.</p>
+        </section>
+      </div>
+
+      <div class="contact">
+        <h2>Contact</h2>
+        <p>Email <a href="mailto:Nolanlavergne5@gmail.com">Nolanlavergne5@gmail.com</a> —
+        a human reads everything, usually within a day.</p>
+      </div>
+    </main>
+
+    <footer>
+      <div class="board" role="presentation"></div>
+      <p class="motto">Every shelf, one library.</p>
+      <p>Findi Shelf is made by PHP Collective ·
+        <a href="privacy-policy.html">Privacy</a> ·
+        <a href="terms.html">Terms</a> ·
+        <a href="support.html">Support</a></p>
+    </footer>
+  </div>
 </body>
 </html>
