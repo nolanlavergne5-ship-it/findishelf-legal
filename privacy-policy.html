@@ -135,13 +135,15 @@
       find matching books, processed transiently, and not stored or linked to any
       identity. We keep only anonymous daily totals (for example, how many searches
       happened that day) to understand costs.</p>
-      <p>Our server passes that text to two third-party AI providers to do the
-      work: <strong>Anthropic</strong> (Claude) ranks results and writes the
-      &ldquo;why this matches&rdquo; explanation, and <strong>OpenAI</strong>
-      converts your words into a numerical representation used to search our book
-      index. Only the search text and book details are sent &mdash; never your
-      shelves, reading history, name, or email. Under both providers' API terms,
-      this text is not used to train their models.</p>
+      <p>Our server passes that text to one third-party AI provider,
+      <strong>OpenAI</strong>, which does both halves of the work: it converts
+      your words into a numerical representation used to search our book index,
+      then ranks the results and writes the &ldquo;why this matches&rdquo;
+      explanation. No other AI provider receives your search text. Only the
+      search text and book details are sent &mdash; never your shelves, reading
+      history, name, or email. Under OpenAI&rsquo;s API terms, this text is not
+      used to train their models. If we ever change AI providers, this page is
+      updated first and the app asks for your permission again.</p>
 
       <h2>CSV imports</h2>
       <p>Importing a Goodreads or StoryGraph export happens on your device. The
